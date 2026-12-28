@@ -41,6 +41,9 @@ it says so.
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — the components and how they
   fit together.
+- [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) — how Mira actually works:
+  the learning loop step by step, the charter that governs her conduct,
+  where she comes from (Genesis), and why only part of her is published.
 - [`modules/`](modules/) — representative modules from the private
   repository's learning core, with the selection criteria and the list of
   what was deliberately left out.
