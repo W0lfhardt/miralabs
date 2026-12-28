@@ -1,7 +1,7 @@
 # Mira — a learning assistant, built from scratch
 
 Mira is a personal assistant written in **Python** that *learns* skills —
-arithmetic, programming and chess — instead of delegating them to a
+arithmetic, programming, chess and text transformations — instead of delegating them to a
 general-purpose language model.
 
 Where a typical assistant answers by prompting a large model, Mira induces an
@@ -55,6 +55,7 @@ it says so.
 | Arithmetic & combinatorics | Method induction over generated exercise families, validated on unseen cases |
 | Programming | A small DSL, translated to Python and re-verified inside the sandbox |
 | Chess | A learned evaluation (feature regression), with a strong engine as teacher; adopted only on measured playing-strength gain |
+| Strings | Method induction over character-level text transformations, validated on unseen cases |
 
 ## Honest limits
 
