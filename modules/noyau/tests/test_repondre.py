@@ -3,6 +3,23 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# --- Garde d'instantané public --------------------------------------------
+# repondre.py (et apprendre.py, qu'il importe) dépendent de modules du
+# noyau privé — perception, memoire, composer — qui ne font pas partie de
+# cet instantané public. Sans eux, ce fichier ne peut pas s'exécuter : on
+# le dit explicitement et on s'arrête proprement, plutôt que de laisser
+# l'import échouer plus loin avec une trace. Voir modules/README.md.
+try:
+    import perception, memoire, composer  # noqa: F401
+except ImportError:
+    _MESSAGE = ("requires private-core modules not in this snapshot "
+                "(perception, memoire, composer) — see modules/README.md")
+    if "pytest" in sys.modules:
+        import pytest
+        pytest.skip(_MESSAGE, allow_module_level=True)
+    print(f"SKIP test_repondre: {_MESSAGE}")
+    raise SystemExit(0)
+
 class Faux:
     """Noyau réduit : la voie simple refuse, le résolveur composé rend ce qu'on lui donne."""
     def __init__(self, direct, compose):

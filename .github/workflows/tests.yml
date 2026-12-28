@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The published test files are standalone scripts (standard library
+      # only): each prints "<name> : OK" and exits non-zero on failure.
+      - name: Run the standalone test files
+        run: |
+          python3 modules/noyau/tests/test_chaines.py
+          python3 modules/noyau/tests/test_ciblage.py
+          python3 modules/noyau/tests/test_mutation.py
+
+      # test_repondre.py needs private-core modules that are not part of
+      # this snapshot (see modules/README.md): it must detect their absence
+      # and stop on its explicit skip message, with exit code 0.
+      - name: Check that test_repondre skips cleanly without the private core
+        run: |
+          out=$(python3 modules/noyau/tests/test_repondre.py)
+          echo "$out"
+          grep -q "requires private-core modules not in this snapshot" <<< "$out"

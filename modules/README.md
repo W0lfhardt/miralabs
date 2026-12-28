@@ -34,6 +34,21 @@ snapshot date:
 | `noyau/ciblage.py` | The error notebook turned into a targeted practice plan |
 | `noyau/tests/test_repondre.py`, `test_chaines.py`, `test_mutation.py`, `test_ciblage.py` | Unit tests for the modules above — the testing discipline, without any examination material |
 
+## Running the tests
+
+Three of the published test files run standalone from this snapshot
+(`test_chaines.py`, `test_ciblage.py`, `test_mutation.py` — plain
+`python3 <file>`, no dependencies beyond the standard library), and the
+showcase CI runs them on every push.
+
+**`test_repondre.py` cannot run from this snapshot.** `repondre.py` — and
+`apprendre.py`, which it imports — depend on private-core modules
+(`perception`, `memoire`, `composer`) that are not part of this selection.
+The file detects their absence at startup and stops with an explicit skip
+message ("requires private-core modules not in this snapshot — see
+modules/README.md") instead of an import traceback. It runs in the private
+repository, where those modules exist.
+
 ## Hard exclusions (never published)
 
 - Sealed examination material and any examination generation code —
