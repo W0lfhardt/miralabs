@@ -46,6 +46,12 @@ already been proven.
 - **Guardian** — remote agents (including AI assistants) never act on the host
   directly. Host actions require a single-use code entered by the owner, open
   a short, scoped session, and are logged.
+- **Genesis (upstream, not a component)** — Mira descends from a private
+  research line on recursive self-improvement and on optimising the core's
+  learning recipes. It runs alongside the production system, in its own
+  private repository; nothing of it executes in the answering path, and what
+  reaches the core from that research must pass the core's own gates and
+  sealed examinations. See [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md).
 - **Partitioning** — exposed services run in hardened, unprivileged
   containers, each mounting only the data it needs and holding no secrets it
   does not own. A compromised peripheral service should yield nothing of
