@@ -39,7 +39,7 @@ almost never wrong, at the price of abstaining often.
 
 ## What she can do today — and how small that still is
 
-As of 28 December 2026, Mira holds **120 active skills** across a few narrow
+As of 30 December 2026, Mira holds **121 active skills** across a few narrow
 domains:
 
 - **Arithmetic and combinatorics** — the original domain: number-theoretic
@@ -53,10 +53,16 @@ domains:
 - **Controlled web acquisition** — new skills sourced from public reference
   pages, under the rules of the next-but-one section.
 
-The honest limits matter as much as the list. One hundred and twenty skills
-is a small repertoire, each one narrow. Her current measured bottleneck is
-not calculation but *recognition*: matching a freely-worded question to the
-skill it calls for. And nothing in her repertoire is general intelligence —
+The honest limits matter as much as the list. One hundred and twenty-one
+skills is a small repertoire, each one narrow. The count moved on
+30 December 2026 — downward, by design: the *classements* and *arrangements*
+families proved to compute one and the same function, so they were merged
+into a single skill (122 → 121), and the same day an abstention guardrail
+was deployed around that triplet of neighbouring families, so that a
+reading too close to call ends in a motivated abstention rather than a
+guess; the full control suite then passed with zero false answers. Her
+current measured bottleneck is not calculation but *recognition*: matching
+a freely-worded question to the skill it calls for. And nothing in her repertoire is general intelligence —
 it is a set of methods, each exactly as trustworthy as its last sealed
 examination, and silent outside them.
 
